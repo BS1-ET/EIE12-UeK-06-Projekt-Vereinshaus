@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test LS 3: Einmessen und Fehler finden – Projekt Empfangsanlage · BS1 Bayreuth</title>
+<script src="../assets/frei.js"></script><link rel="stylesheet" href="../assets/material.css"><link rel="stylesheet" href="../assets/test.css"></head>
+<body>
+<div class="topbar"><a href="../index.html">← Projektmappe</a><span>Projekt Empfangsanlage · UeK LF 11 · Online-Test</span><button onclick="window.print()">Drucken / PDF</button></div>
+<main class="blatt">
+<div class="kopf"><strong>BS1 BAYREUTH · INFORMATIONSELEKTRONIK</strong><span>Test 2</span></div>
+<h1>Test LS 3: Einmessen und Fehler finden</h1>
+<p class="intro">Beantworte alle Fragen und klicke auf „Prüfen“. Du bekommst sofort eine Rückmeldung mit Erklärung. Ab 80 % ist der Test bestanden. Du kannst ihn beliebig oft wiederholen.</p>
+<p class="intro"><small>Bitte keine persönlichen Daten außer deinem Vornamen eingeben. Alles bleibt nur in deinem Browser.</small></p>
+<div class="namezeile"><label>Dein Vorname (für den Ergebnisnachweis): <input id="name" autocomplete="given-name"></label></div>
+<div id="test"></div>
+<div id="ergebnis" hidden></div>
+<footer class="fuss"><span>LF 11 · Projekt Empfangsanlage · Test 2 · zu LS 3</span><span>046_ANLAGE_Test2_26</span></footer>
+</main>
+<script>window.TEST={"id": "046_ANLAGE_Test2_26", "ls": 3, "kurz": "Test 2", "weg": false, "fragen": [{"t": "num", "k": "IA3", "q": "Am Ausgang des Multischalters misst du 70,2 dBµV. Das Kabel dämpft 2,6 dB. Welchen Pegel sagst du am Kabelende voraus?", "u": "dBµV · 1 Nachkommastelle", "a": 67.6, "tol": 0.051, "e": "70,2 − 2,6 = 67,6 dBµV"}, {"t": "num", "k": "IA3", "q": "Vorhergesagt waren 66,0 dBµV, gemessen hast du 61,5 dBµV. Wie viel dB fehlen?", "u": "dB · 1 Nachkommastelle", "a": 4.5, "tol": 0.051, "e": "66,0 − 61,5 = 4,5 dB. Das ist mehr als 2 dB, also Stecker und Kabel prüfen."}, {"t": "sc", "k": "IB3", "q": "Was prüfst du an einem neuen Kabel, bevor du es anschließt?", "o": ["ob Innenleiter und Schirm keinen Kurzschluss haben", "ob es die richtige Farbe hat", "ob es warm wird", "ob es genau 10 m lang ist"], "a": 0, "e": "Am Kabel liegt die Versorgung des LNB an. Ein Kurzschluss kann Geräte beschädigen."}, {"t": "sc", "k": "IB3", "q": "Keine Dose im Haus hat ein Sat-Signal. Wo misst du zuerst?", "o": ["am Multischalter, also in der Mitte der Anlage", "an jeder Dose noch einmal", "am Fernseher des Nachbarn", "an der Klingelanlage"], "a": 0, "e": "In der Mitte messen halbiert die Strecke, in der der Fehler liegen kann."}, {"t": "sc", "k": "IB3", "q": "Nur eine Dose hat kein Signal, alle anderen sind in Ordnung. Wo liegt der Fehler wahrscheinlich?", "o": ["in der Leitung zu dieser Dose oder in der Dose", "am LNB", "an der Ausrichtung der Antenne", "in der Weiche"], "a": 0, "e": "Was alle Dosen gemeinsam nutzen, ist in Ordnung."}, {"t": "sc", "k": "IA2", "q": "Der Pegel ist gut, aber das Bild hat Klötzchen. Welchen Wert siehst du dir an?", "o": ["MER und Fehlerrate", "die Raumtemperatur", "die Kabelfarbe", "die Uhrzeit"], "a": 0, "e": "Der Pegel sagt nichts über die Qualität des Signals."}, {"t": "num", "k": "IA3", "q": "Ein Dämpfungsglied schwächt das Signal um 20 dB. Auf welchen Bruchteil sinkt die Spannung? Gib die Zahl an, durch die geteilt wird.", "u": "geteilt durch · ganze Zahl", "a": 10, "tol": 0, "e": "10^(20/20) = 10. Die Spannung sinkt auf ein Zehntel."}]};</script>
+<script src="../assets/test.js"></script>
+</body></html>
