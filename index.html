@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projektmappe Haus der Vereine – UeK LF 11 · BS1 Bayreuth</title>
+<script src="assets/frei.js"></script>
+<style>
+:root{--schule:#1565c0;--schule-hell:#e3f2fd;--gruen:#2e7d32;--orange:#c75300;--ink:#1b1f24;--grau:#55606c;--linie:#dfe3e8;--hell:#f6f7f9}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Source Sans 3","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:#eef1f5;line-height:1.45}
+header{background:#fff;border-bottom:4px solid var(--schule);padding:14px 26px;display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;justify-content:space-between}
+header nav a{font-size:14px;color:var(--schule);font-weight:700;text-decoration:none;margin-right:14px}
+.k{font-size:13px;color:var(--schule);font-weight:800}
+header h1{margin:4px 0 0;font-size:26px;line-height:1.15}
+header p{margin:4px 0 0;color:var(--grau);font-size:14px}
+.prog{min-width:230px}.prog small{color:var(--grau);font-size:13px}
+.prog .bar{height:10px;background:#dde3ea;border-radius:99px;overflow:hidden;margin-top:6px}
+.prog .bar i{display:block;height:100%;width:0;background:var(--gruen)}
+.lehrer{display:none;background:#fff8e1;border-bottom:1px solid #ffcc80;padding:8px 26px;font-size:14px}
+body.l1 .lehrer{display:block}
+.weg{display:grid;grid-template-columns:repeat(5,1fr);max-width:1150px;margin:22px auto 0;padding:0 20px;position:relative}
+.weg button{background:none;border:0;font:inherit;color:inherit;cursor:pointer;padding:6px 4px 12px;text-align:center;position:relative}
+.weg button::before{content:"";position:absolute;top:41px;left:-50%;width:100%;border-top:4px dashed #9db7d6;z-index:0}
+.weg button:first-child::before{display:none}
+.weg .bild{position:relative;z-index:1;width:72px;height:72px;margin:0 auto 6px;border-radius:50%;background:#fff;border:4px solid var(--schule);display:flex;align-items:center;justify-content:center;color:var(--schule)}
+.weg .bild svg{width:38px;height:38px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.weg .sel .bild{background:var(--schule);color:#fff}
+.weg .done .bild{border-color:var(--gruen)}
+.weg .done:not(.sel) .bild{color:var(--gruen)}
+.weg b{display:block;font-size:15px}.weg small{color:var(--grau);font-size:13px}
+.weg button:focus-visible .bild{outline:3px solid #ffb300;outline-offset:2px}
+main{max-width:1200px;margin:8px auto 24px;background:#fff;border-radius:14px;box-shadow:0 2px 12px rgba(0,0,0,.06);padding:24px 28px}
+main h2{margin:2px 0 8px;font-size:25px;line-height:1.2}
+.q{background:var(--schule-hell);padding:12px 14px;border-radius:10px;margin:10px 0 14px;max-width:75ch}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--hell);border:1px solid var(--linie)}
+.chip.p{background:var(--schule);color:#fff;border-color:var(--schule)}
+.sp{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px}
+h3{font-size:16px;margin:18px 0 8px}
+ol.leit{margin:0;padding-left:20px}ol.leit li{margin:7px 0}
+ol.leit em{color:var(--schule);font-style:normal;font-size:13px;font-weight:700;margin-right:5px}
+.mat{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.mat a{display:flex;gap:8px;align-items:center;text-decoration:none;color:var(--ink);background:var(--hell);border:1px solid var(--linie);border-radius:10px;padding:10px;font-size:15px;font-weight:600}
+.mat a:hover{border-color:var(--schule);background:#fff}
+.mat a b{font-size:12px;color:#fff;background:var(--grau);border-radius:6px;padding:2px 6px}
+.mat a.ab b{background:var(--schule)}.mat a.ts b{background:var(--orange)}.mat a.me b{background:var(--gruen)}
+.erg{display:block;font-size:12.5px;font-weight:700;color:var(--gruen)}.erg.offen{color:var(--orange)}
+figure{margin:6px 0 0}figure img{width:100%;height:auto;border:1px solid var(--linie);border-radius:10px;background:#fff}
+figcaption{font-size:13px;color:var(--grau);margin-top:4px}
+.hinweis{font-size:14px;color:var(--grau);margin-top:20px;border-top:1px solid var(--linie);padding-top:10px}
+.schalter{border:1px solid var(--linie);border-radius:12px;padding:14px}
+.schalter .reihe{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 8px}
+.schalter .reihe span{min-width:96px;font-weight:700;font-size:14px}
+.schalter button{font:inherit;font-size:14px;font-weight:700;border:2px solid var(--schule);background:#fff;color:var(--schule);border-radius:8px;padding:6px 12px;cursor:pointer}
+.schalter button[aria-pressed=true]{background:var(--schule);color:#fff}
+.ebenen{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.ebenen div{border:2px solid var(--linie);border-radius:8px;text-align:center;padding:8px 2px;font-size:13px;color:var(--grau)}
+.ebenen div.an{border-color:var(--gruen);background:#e8f5e9;color:#1b5e20;font-weight:800}
+.schalter p{margin:10px 0 0;font-size:14px}
+footer{max-width:1200px;margin:0 auto;padding:0 28px 30px;font-size:13px;color:var(--grau)}
+@media(max-width:820px){.sp{grid-template-columns:1fr;gap:6px}header{padding:12px 14px}main{padding:18px 16px;border-radius:0}
+.weg{grid-template-columns:repeat(3,1fr);padding:0 6px}.weg button::before{display:none}.weg .bild{width:58px;height:58px}.weg small{display:none}}
+</style>
+</head>
+<body>
+<header>
+ <div>
+  <nav><a href="https://bs1-et.github.io/EIE12/">🏠 EIE 12</a><a href="https://bs1-et.github.io/BS1-Methoden/" target="_blank" rel="noopener">📘 Methoden</a></nav>
+  <div class="k">UeK · LF 11 · Informationselektroniker/-in · Jgst. 12</div>
+  <h1>Projektmappe: Empfangsanlage für das Haus der Vereine</h1>
+  <p>Abschlussprojekt Empfangstechnik · 4 Lernsituationen · Thalhofer Medientechnik GmbH</p>
+ </div>
+ <div class="prog"><small id="progtext"></small><div class="bar"><i id="progbar"></i></div></div>
+</header>
+<div class="lehrer">👩‍🏫 <b>Lehrermodus</b> ist an. Die Klasse sieht diese Mappe noch nicht. Ausschalten mit <code>?L0</code> an der Adresse.</div>
+<div class="weg" id="weg"></div>
+<main id="panel"></main>
+<footer>Betrieb, Personen, Ort, Preise und Planungswerte sind frei erfunden. Bitte gib in Tests nur deinen Vornamen ein. Alle Ergebnisse bleiben in deinem Browser. Erstellt für die Staatliche Berufsschule I Bayreuth.</footer>
+<script>
+const PDF=n=>'pdf/'+n+'.pdf', M='https://bs1-et.github.io/BS1-Methoden/#';
+const IC={start:'<path d="M5 6h30v24H19l-8 6v-6H5z"/><path d="M12 14h16M12 21h11"/>',
+ sat:'<path d="M15 15l10 10-5 5-10-10z"/><path d="M9 13L4 8l5-5 5 5M27 31l5 5 5-5-5-5"/><path d="M27 14a8 8 0 0 0-8-8M33 13A14 14 0 0 0 20 1"/>',
+ lnb:'<path d="M27 4c7 10 7 22 2 32L6 33"/><rect x="2" y="26" width="9" height="9"/><path d="M10 27L27 18"/>',
+ ms:'<rect x="4" y="12" width="32" height="16"/><path d="M9 12V4M16 12V4M24 12V4M31 12V4M12 28v8M20 28v8M28 28v8"/>',
+ mess:'<rect x="5" y="4" width="30" height="24" rx="3"/><path d="M10 21l4-9 4 7 4-11 4 13h4M14 36h12M20 28v8"/>',
+ amp:'<path d="M10 6v28l22-14z"/><path d="M2 20h8M32 20h6"/>',
+ lupe:'<circle cx="17" cy="17" r="11"/><path d="M25 25l10 10M12 17h10"/>',
+ tv:'<rect x="3" y="7" width="34" height="22" rx="2"/><path d="M13 36h14M20 29v7M12 18l5 5 11-10"/>'};
+const LS=[
+ {kurz:'Start',titel:'Der Projektauftrag',ic:'start',frage:'Die Gemeinde Grünlohe baut ein Haus für ihre Vereine. Ihr plant die ganze Empfangsanlage, messt sie ein und übergebt sie der Kundin.',
+  leit:[['Lesen','Lest den Projektauftrag und seht euch das Gebäude an.'],['Bilden','Bildet Teams mit drei bis vier Personen.'],['Bereitlegen','Legt eine Projektmappe an. Dort sammelt ihr alle Ergebnisse.']],
+  mat:[['Projektauftrag','010_ANLAGE_Projektauftrag_26','ab'],['Infoblatt: So läuft euer Projekt','020_ANLAGE_Infoblatt1_26',''],['Punktmatrix','091_ANLAGE_Punktmatrix_26','me']],bild:['gebaeude.svg','Haus der Vereine in Grünlohe']},
+ {nr:1,kurz:'Klären',titel:'Was will die Kundin genau?',ic:'lupe',ustd:2,prod:'Pflichtenheft und Projektplan',phasen:['Informieren','Planen'],
+  frage:'Frau Rauh: „Umkleiden und Terrasse? Da hätten wir auch gern Fernsehen, vielleicht. Was meinen Sie?“',
+  leit:[['Informieren','Welche Angaben fehlen euch, um anzubieten?'],['Informieren','Was antwortet die Kundin im Gespräch?'],['Planen','Wie schreibt ihr Anforderungen so auf, dass man sie prüfen kann?'],['Planen','Wer macht was, und wer kontrolliert?']],
+  mat:[['Infoblatt 1','020_ANLAGE_Infoblatt1_26',''],['Arbeitsblatt 1','021_ANLAGE_Arbeitsblatt1_26','ab']],methode:[['Teamarbeit','teamarbeit'],['Brainstorming','brainstorming']]},
+ {nr:2,kurz:'Planen',titel:'Wie sieht die Anlage aus, und was kostet sie?',ic:'ms',ustd:3,prod:'Schema, Pegelplan und Angebot',phasen:['Planen','Entscheiden','Durchführen','Überprüfen'],
+  frage:'Die Meisterin: „Ein falscher Pegelplan kostet uns später einen ganzen Tag auf dem Dach.“',
+  leit:[['Planen','Welche Bauteile braucht ihr, und wie sind sie verbunden?'],['Planen','Welcher Pegel kommt an jeder Dose an?'],['Entscheiden','Antennendosen oder SAT&gt;IP für Umkleiden und Terrasse?'],['Durchführen','Was kostet die Anlage, und passt das zum Budget?']],
+  mat:[['Datenblätter und Preise','030_ANLAGE_Datenblaetter_26',''],['Arbeitsblatt 2','031_ANLAGE_Arbeitsblatt2_26','ab']],methode:[['Teamarbeit','teamarbeit']],test:['Test 1','036_ANLAGE_Test1_26'],extra:'sim'},
+ {nr:3,kurz:'Einmessen',titel:'Hält der Aufbau, was der Plan verspricht?',ic:'mess',ustd:3,prod:'Messprotokoll mit Abnahme',phasen:['Planen','Durchführen','Überprüfen'],
+  frage:'Die Meisterin: „Zeigt mir, dass euer Pegelplan mit der Wirklichkeit zusammenpasst.“',
+  leit:[['Planen','Welchen Pegel sagt ihr am Kabelende voraus?'],['Durchführen','Wie groß ist die Abweichung, und woher kommt sie?'],['Durchführen','Reicht das Signal vom Ochsenkopf bis in den Jugendraum?'],['Überprüfen','Welchen Fehler hat das andere Team eingebaut?']],
+  mat:[['Arbeitsblatt 3','041_ANLAGE_Arbeitsblatt3_26','ab']],methode:[['Teamarbeit','teamarbeit']],test:['Test 2','046_ANLAGE_Test2_26'],bild:['anlage.svg','Anlagenschema zum Vervollständigen']},
+ {nr:4,kurz:'Übergeben',titel:'Wie übergeben wir die Anlage?',ic:'tv',ustd:2,prod:'Übergabemappe und Präsentation',phasen:['Durchführen','Überprüfen','Schlussfolgern'],
+  frage:'Frau Rauh: „Erklären Sie mir bitte, was ich bekomme, ob es sicher ist und was es kostet.“',
+  leit:[['Durchführen','Ist eure Übergabemappe vollständig?'],['Durchführen','Wie begründet ihr eure Entscheidung vor der Gemeinde?'],['Überprüfen','Welche Rückmeldung gebt ihr den anderen Teams?'],['Schlussfolgern','Was macht ihr im nächsten Projekt anders?']],
+  mat:[['Arbeitsblatt 4','051_ANLAGE_Arbeitsblatt4_26','ab'],['Rückmeldebogen','092_ANLAGE_Rueckmeldebogen_26','me'],['Punktmatrix','091_ANLAGE_Punktmatrix_26','me']],methode:[['Präsentation','praesentation'],['Feedback geben','feedback'],['Selbstreflexion','selbstreflexion']]}
+];
+function lies(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function setze(k,v){try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}
+document.body.classList.toggle('l1',window.LEHRER===true);
+function erg(id){try{return JSON.parse(lies('anlage-test-'+id)||'null')}catch(e){return null}}
+const ok=l=>{if(!l.test)return false;const e=erg(l.test[1]);return !!(e&&e.best>=80)};
+let sel=Math.min(4,Math.max(0,parseInt(lies('anlage-schritt')||'0',10)||0));
+function nav(){
+ document.getElementById('weg').innerHTML=LS.map((l,i)=>`<button type="button" data-i="${i}" class="${i===sel?'sel ':''}${ok(l)?'done':''}" ${i===sel?'aria-current="step"':''}><span class="bild"><svg viewBox="0 0 40 40" aria-hidden="true">${IC[l.ic]}</svg></span><b>${l.nr?'LS '+l.nr+': ':''}${l.kurz}${ok(l)?' ✓':''}</b><small>${l.ustd?l.ustd+' UStd.':'Leitsituation'}</small></button>`).join('');
+ document.querySelectorAll('#weg button').forEach(b=>b.onclick=()=>{sel=+b.dataset.i;setze('anlage-schritt',String(sel));zeichne()});
+ const n=LS.slice(1).filter(ok).length;
+ document.getElementById('progtext').textContent=n+' von 2 Tests bestanden';
+ document.getElementById('progbar').style.width=n*50.0+'%';
+}
+const pdf=([t,f,c])=>`<a class="${c}" href="${PDF(f)}" target="_blank" rel="noopener"><b>PDF</b>${t}</a>`;
+function test(t){const e=erg(t[1]);return `<a class="ts" href="tests/${t[1]}.html"><b>Test</b><span>${t[0]}${e?`<span class="erg${e.best>=80?'':' offen'}">bestes Ergebnis ${e.best} %</span>`:''}</span></a>`}
+function panel(){
+ const l=LS[sel];
+ document.getElementById('panel').innerHTML=`<div class="k">${l.nr?'Lernsituation '+l.nr+' · '+l.ustd+' UStd.':'Start'}</div><h2>${l.titel}</h2>
+ ${l.nr?`<div class="chips">${l.phasen.map(x=>`<span class="chip">${x}</span>`).join('')}<span class="chip p">Handlungsprodukt: ${l.prod}</span></div>`:''}
+ <div class="q">${l.frage}</div>
+ <div class="${l.bild||l.extra?'sp':''}"><div><h3>${l.nr?'Leitfragen':'So startest du'}</h3><ol class="leit">${l.leit.map(([p,t])=>`<li><em>${p}</em>${t}</li>`).join('')}</ol>
+ <h3>Material</h3><div class="mat">${l.mat.map(pdf).join('')}${l.nr?pdf(['Hilfekarten','090_ANLAGE_Hilfekarten_26','me']):''}${(l.methode||[]).map(([t,a])=>`<a class="me" href="${M}${a}" target="_blank" rel="noopener"><b>Methode</b>${t}</a>`).join('')}${l.test?test(l.test):''}</div></div>
+ ${l.bild||l.extra?`<div>${l.bild?`<figure><img src="assets/${l.bild[0]}" alt="${l.bild[1]}"><figcaption>${l.bild[1]}</figcaption></figure>`:''}${l.extra?SCH:''}</div>`:''}</div>
+ <p class="hinweis">${l.nr?(l.lernfit?`Zum Üben: <b>Lernfit ÜuK</b>, ${l.lernfit}. `:'')+(l.test?'Danach: Punktmatrix ausfüllen. Den Test kannst du beliebig oft wiederholen, bestanden ist er ab 80 %.':'Danach: Punktmatrix ausfüllen.'):'Alle Lernsituationen sind offen. Arbeitet sie der Reihe nach ab.'}</p>`;
+ if(l.extra)schalter();
+}
+const SCH=`<h3>Pegel-Rechner zum Ausprobieren</h3><div class="schalter" id="sch">
+ <div class="reihe"><span>Kabel zur Dose</span><input type="range" id="sl" min="5" max="120" step="5" value="20"><b id="slt"></b></div>
+ <div class="reihe"><span>Pegel am LNB</span><input type="range" id="sp" min="60" max="85" value="72"><b id="spt"></b></div>
+ <div class="reihe"><span>Frequenz</span><button data-v="t">950 MHz</button><button data-v="h">2 150 MHz</button></div>
+ <svg viewBox="0 0 420 110" role="img" aria-label="Pegel an der Dose" style="width:100%"><g id="sb"></g></svg><p id="schtext" aria-live="polite"></p><p><small>Übungswerte, nicht die Werte aus dem Projekt: Kabel zum Technikraum 10 m, 19 bzw. 30 dB je 100 m, Multischalter 4 dB bzw. 0 dB, Dose 1 dB.</small></p></div>`;
+let FQ='h';
+function pegel(l,p,q){return p-(l+10)*(q==='h'?30:19)/100-(q==='h'?0:4)-1}
+function schalter(){
+ const $=i=>document.getElementById(i),s=$('sch');
+ const akt=()=>{const l=+$('sl').value,p=+$('sp').value,L=pegel(l,p,FQ),ok=L>=47&&L<=77,x=v=>10+(Math.min(90,Math.max(30,v))-30)*400/60;
+  $('slt').textContent=l+' m';$('spt').textContent=p+' dBµV';
+  s.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===FQ));
+  $('sb').innerHTML=`<rect x="10" y="50" width="400" height="22" fill="#fdecea" stroke="#55606c"/><rect x="${x(47)}" y="50" width="${x(77)-x(47)}" height="22" fill="#c8e6c9"/><text x="${x(47)}" y="92" text-anchor="middle" font-size="13">47</text><text x="${x(77)}" y="92" text-anchor="middle" font-size="13">77 dBµV</text><path d="M${x(L)} 78V40" stroke="${ok?'#2e7d32':'#c62828'}" stroke-width="5"/><text x="${Math.min(360,Math.max(50,x(L)))}" y="30" text-anchor="middle" font-size="16" font-weight="700">${L.toFixed(1).replace('.',',')} dBµV</text>`;
+  $('schtext').innerHTML=`<b>${ok?'Der Pegel ist zulässig.':L<47?'Der Pegel ist zu klein.':'Der Pegel ist zu groß.'}</b> ${ok?'Wie lang darf das Kabel werden, bis es nicht mehr reicht?':L<47?'Kürzeres Kabel, besseres Kabel oder ein Verstärker helfen.':'Hier hilft ein Dämpfungsglied.'}`};
+ ['sl','sp'].forEach(i=>$(i).oninput=akt);s.querySelectorAll('button').forEach(b=>b.onclick=()=>{FQ=b.dataset.v;akt()});akt();
+}
+function zeichne(){nav();panel()}
+zeichne();
+</script>
+</body>
+</html>
